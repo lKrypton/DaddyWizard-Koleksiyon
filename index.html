@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daddy Wizard · Koleksiyon</title>
+<meta name="description" content="Daddy Wizard atölyesinden 100 asa ve 100 süpürge. Tasarımları çevirerek incele, koleksiyonun ilerleyişini takip et.">
+<meta name="theme-color" content="#0d1719">
+<meta property="og:title" content="Daddy Wizard · Koleksiyon"><meta property="og:description" content="Yirmi aile, iki yüz tasarım. Atölyede tamamlanan modelleri çevirerek incele.">
+<meta property="og:image" content="https://lkrypton.github.io/DaddyWizard-Koleksiyon/images/A088/00.webp">
+<link rel="icon" href="iz.svg"><link rel="stylesheet" href="style.css">
+<script src="koleksiyon.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="inner"><a href="#" class="brand"><img src="iz.svg" alt="">DADDY <b>WIZARD</b></a>
+<nav><a href="#koleksiyon">Koleksiyon</a><a href="#takvim">Üretim planı</a><a class="repo" href="https://github.com/lKrypton/DaddyWizard-Koleksiyon" rel="noopener" target="_blank">GitHub ↗</a></nav></div></header>
+<main class="inner">
+<section class="hero">
+<div class="intro"><p class="cap">ATÖLYE DEFTERİ　 /　 01</p><h1>Asalar <i>&amp;</i><br>Süpürgeler</h1><p class="lead">Yirmi aileden iki yüz tasarım. Atölyeden çıkan parçaları her açıdan incele, sıradaki tasarımları keşfet.</p>
+<div class="counts" id="counts"></div></div>
+<div class="spot"><div class="spotcap"><span class="cap">ATÖLYEDEN SEÇKİ</span><span id="featureNo"></span></div><div id="display"></div><div class="bottom"><button id="openFeature" class="title"></button><div class="pair"><button aria-label="Önceki seçki" id="prev">←</button><button aria-label="Sonraki seçki" id="next">→</button></div></div></div>
+</section>
+<section id="koleksiyon">
+<div class="row"><h2>Koleksiyon</h2><small id="result" role="status"></small></div>
+<div class="tools"><nav id="type"><button data-type="" aria-pressed="true">Tümü</button><button data-type="A">Asalar</button><button data-type="S">Süpürgeler</button></nav>
+<label class="query"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="search" type="search" aria-label="Koleksiyonda ara" placeholder="Ad, kod, malzeme ara"></label>
+<select id="family" aria-label="Aile"><option value="">Tüm aileler</option></select>
+<select id="status" aria-label="Üretim durumu"><option value="">Tüm durumlar</option><option value="visual">Görseli olanlar</option><option value="done">Ön izleme hazır</option><option value="refine">Revizyon</option><option value="plan">Planda</option></select>
+<select id="round" aria-label="Üretim turu"><option value="">Tüm turlar</option></select></div>
+<div id="chips"></div><div id="list"></div><div id="more"></div>
+</section>
+<section id="takvim"><p class="cap">ÜRETİM PLANI</p><h2>Her turda yirmi parça</h2><p>Her aileden bir model, sırayla bir asa ve bir süpürge. Bir turu seçerek o turdaki tüm tasarımları görebilirsin.</p><div id="rounds"></div>
+<div class="gloss"><p><b>Ön izleme hazır</b>Model üretildi ve görselleri yayımlandı. Oyunda kullanılabileceği anlamına gelmez.</p><p><b>Revizyon</b>Görünüm veya teknik ayrıntıları yeniden ele alınacak parçalar. Son görsel hazırsa inceleyebilirsin.</p><p><b>Planda</b>Biçim ve malzeme önerisi hazır. Model tamamlandığında görselleri eklenecek.</p></div></section>
+<footer><span>Daddy Wizard　 /　 Koleksiyon</span><span id="date"></span><a href="#koleksiyon">Yukarı ↑</a></footer></main>
+<dialog id="modal" aria-labelledby="name"><div id="detail"></div><button id="close" class="round" aria-label="Kapat">×</button></dialog>
+<noscript>Görseller ve üretim planı için <a href="https://github.com/lKrypton/DaddyWizard-Koleksiyon">GitHub kataloğunu aç.</a></noscript>
+</body></html>
