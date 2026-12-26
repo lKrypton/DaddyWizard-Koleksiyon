@@ -14,11 +14,11 @@ Her ürünün adına tıklayarak malzeme ve tasarım ayrıntılarını görebili
 | 4 | S023 | [Paketçi](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S023) | Posta Hattı | Revizyon |
 | 5 | A042 | [Çiy](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A042) | Camhane | Ön izleme hazır |
 | 6 | S014 | [Kısa Tur](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S014) | Yarış Çayırı | Revizyon |
-| 7 | A067 | [Ay Tutulması](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A067) | Rasathane | Revizyon |
+| 7 | A067 | [Ay Tutulması](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A067) | Rasathane | Ön izleme hazır |
 | 8 | S077 | [Çifte Yörünge](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S077) | Gözlemevi | Revizyon |
-| 9 | A011 | [Armut Sap](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A011) | Torna | Revizyon |
+| 9 | A011 | [Armut Sap](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A011) | Torna | Ön izleme hazır |
 | 10 | S032 | [Kamış](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S032) | Sazlık | Revizyon |
-| 11 | A021 | [Yelken İğnesi](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A021) | Fener Kıyısı | Revizyon |
+| 11 | A021 | [Yelken İğnesi](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A021) | Fener Kıyısı | Ön izleme hazır |
 | 12 | S042 | [Dağ Keçisi](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S042) | Yüksek Geçit | Revizyon |
 | 13 | A060 | [Kader Tezgâhı](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A060) | Dokuma | Ön izleme hazır |
 | 14 | S058 | [Tav Damarı](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S058) | İs Ocağı | Revizyon |

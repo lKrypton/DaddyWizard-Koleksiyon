@@ -8,7 +8,7 @@ const badge=x=>'<span class="tag '+x.status+'">'+label[x.status]+'</span>';
 const featured=['A088','S100','A067','S089','A080','S069','A060','A034'].map(byId).filter(x=>x.image);
 let ft=0,kind='',limit=20,results=[],previousFocus=null,lastHash='',picked=[];
 $('#date').textContent='Son güncelleme · '+db.date;
-$('#counts').innerHTML=[[allPics.length,'Ön izleme'],[all.filter(x=>x.status==='plan').length,'Planda'],[new Set(all.map(x=>x.family)).size,'Aile']].map(([v,n])=>'<div><b>'+v+'</b><small>'+n+'</small></div>').join('');
+$('#counts').innerHTML=[[allPics.length,'3B model'],[all.filter(x=>x.status==='plan').length,'Planda'],[new Set(all.map(x=>x.family)).size,'Aile']].map(([v,n])=>'<div><b>'+v+'</b><small>'+n+'</small></div>').join('');
 function viewer(el,x,big=false){
  const count=db.frames;
  el.innerHTML='<div class="stage" tabindex="0" role="group" aria-label="'+x.name+' görünümü. Sol ve sağ okla çevir."><img draggable="false" alt="'+x.name+' · '+x.family+'"></div><div class="spinbar"><button aria-label="Bir önceki açı" data-d="-1">↶</button><input type="range" min="0" max="'+(count-1)+'" value="0" aria-label="Dönüş açısı"><button aria-label="Sonraki açı" data-d="1">↷</button><output>0°</output>'+(big?'<button aria-label="Uzaklaştır" data-z="-1">−</button><button aria-label="Yakınlaştır" data-z="1">+</button>':'')+'<span class="hint">Sürükleyerek çevir · '+count+' açı'+(big?' · Yakınlaştırınca sürükleyerek gez':'')+'</span></div>';
@@ -41,7 +41,7 @@ function viewer(el,x,big=false){
 function spotlight(i){
  ft=(i+featured.length)%featured.length;const x=featured[ft];
  $('#featureNo').textContent=x.id+'　/　'+x.family;
- $('#openFeature').innerHTML=x.name+' <span>↗</span>';$('#openFeature').onclick=()=>showPiece(x,featured);
+ $('#openFeature').innerHTML=x.name+' <span class="hero3">3B incele ↗</span>';$('#openFeature').onclick=()=>showPiece(x,featured);
  viewer($('#display'),x)
 }
 $('#prev').onclick=()=>spotlight(ft-1);$('#next').onclick=()=>spotlight(ft+1);
@@ -63,7 +63,7 @@ function clearFilters(){kind='';$('#search').value='';$('#family').value='';$('#
 function reset(){clearFilters();filter()}
 function card(x){
  const b=document.createElement('button');b.className='card';b.dataset.id=x.id;
- b.innerHTML='<div class="picture '+(x.image?'':'drawing')+'">'+(x.image?'<img alt="" loading="lazy" src="'+imageUrl(x)+'">':'<span class="symbol">'+String(x.order).padStart(3,'0')+'</span><span class="draft">'+x.round+'. tur</span>')+'<span class="code">'+x.id+'</span></div><div class="copy"><div class="capline">'+typeName(x.id)+badge(x)+'</div><h3>'+x.name+'</h3><small>'+x.family+' · '+x.cm+' cm</small></div>';
+ b.innerHTML='<div class="picture '+(x.image?'':'drawing')+'">'+(x.image?'<span class="threed"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.3" aria-hidden="true"><path d="M10 1 18 5.4v9L10 19l-8-4.6v-9ZM2 5.4 10 10l8-4.6M10 10v9"/></svg>3B</span><img alt="" loading="lazy" src="'+imageUrl(x)+'">':'<span class="symbol">'+String(x.order).padStart(3,'0')+'</span><span class="draft">'+x.round+'. tur</span>')+'<span class="code">'+x.id+'</span></div><div class="copy"><div class="capline">'+typeName(x.id)+badge(x)+'</div><h3>'+x.name+'</h3><small>'+x.family+' · '+x.cm+' cm</small></div>';
  b.onclick=()=>showPiece(x,results);return b
 }
 function draw(){
@@ -83,12 +83,37 @@ function filter(){
 }
 $$('[data-type]').forEach(b=>b.onclick=()=>{kind=b.dataset.type;families();filter()});
 for(let i of ['#status','#family','#round'])$(i).onchange=filter;$('#search').oninput=filter;filter();
+let pendingView;
+function stopView(){pendingView?.abort();pendingView=null}
+function detailView(el,x){
+ const mb=(x.bytes/1e6).toLocaleString('tr-TR',{maximumFractionDigits:2});
+ el.innerHTML='<div class="modes"><button id="real" aria-pressed="true">3B model</button><button id="flat" aria-pressed="false">24 açı</button><small>'+mb+' MB</small></div><div class="modelarea"></div>';
+ const panel=el.querySelector('.modelarea'),real=el.querySelector('#real'),flat=el.querySelector('#flat');
+ function select(active){
+  stopView();real.setAttribute('aria-pressed',String(active));flat.setAttribute('aria-pressed',String(!active));
+  panel.removeAttribute('data-loaded')
+ }
+ function pictures(problem){
+  select(false);viewer(panel,x,true);
+  if(problem){const p=document.createElement('p');p.className='fallback';p.textContent='3B görünüm açılamadı. Modeli 24 açıdan inceleyebilir veya 3B modeli yeniden deneyebilirsin.';panel.append(p)}
+ }
+ async function interactive(){
+  select(true)
+  const signal=(pendingView=new AbortController()).signal
+  panel.innerHTML='<div class="space stage"><img alt="'+x.name+'" src="'+imageUrl(x)+'"><span class="loading" role="status">3B model yükleniyor…</span></div><div class="spinbar livebar"><button aria-label="Sola çevir" data-do="ArrowLeft">↶</button><button aria-label="Sağa çevir" data-do="ArrowRight">↷</button><button data-do="0" class="home">Sıfırla</button><button aria-label="Uzaklaştır" data-do="-">−</button><output>100%</output><button aria-label="Yakınlaştır" data-do="+">+</button><span class="hint">Sürükleyerek döndür · Tekerlekle veya iki parmakla yakınlaştır · Sağ tuşla veya iki parmakla kaydır</span></div>';
+  function fallback(){if(!signal.aborted)pictures(true)}
+  try {const lib=await import('./model.js');if(!signal.aborted)await lib.inspect(panel,x.id,signal,fallback)}catch(e){fallback()}
+ }
+ flat.onclick=()=>pictures(false);real.onclick=interactive;
+ interactive();
+}
 function showPiece(x,items){
+ stopView();
  if(!modal.open){previousFocus=document.activeElement;lastHash=location.hash.match(/^#[AS]\d{3}$/)?'':location.hash}
  picked=items;
  const specs=[['Malzeme',x.material],['Biçim',x.form],['İşçilik',x.signature]];
- $('#detail').innerHTML='<div class="viewer"></div><div class="info"><div class="labels"><span class="cap">'+x.id+'　/　'+typeName(x.id)+'　/　'+x.cm+' cm</span>'+badge(x)+'</div><h2 id="name">'+x.name+'</h2><p>'+x.family+'　 · 　'+x.round+'. tur　 · 　'+x.tier+'</p><div class="specs">'+specs.map(([title,val])=>'<div><small>'+title+'</small>'+val+'</div>').join('')+'</div><p>'+(x.image?'Ön izleme görselleri kaynak modelden hazırlandı. Renk ve yüzeyler oyun ışığında farklı görünebilir.':x.status==='refine'?'Bu parçanın yeni sürümü hazırlanıyor.':'Bu tasarım henüz üretilmedi. Son biçim ve malzeme değişebilir.')+'</p></div><div class="dialogbar"><button id="back">← Önceki</button><button id="forth">Sonraki →</button><button class="share">Bağlantıyı kopyala</button></div>';
- if(x.image)viewer($('#detail .viewer'),x,true);else $('#detail .viewer').innerHTML='<div class="drawing"><span class="symbol">'+x.round+'. tur</span></div>';
+ $('#detail').innerHTML='<div class="viewer"></div><div class="info"><div class="labels"><span class="cap">'+x.id+'　/　'+typeName(x.id)+'　/　'+x.cm+' cm</span>'+badge(x)+'</div><h2 id="name">'+x.name+'</h2><p>'+x.family+'　 · 　'+x.round+'. tur　 · 　'+x.tier+'</p><div class="specs">'+specs.map(([title,val])=>'<div><small>'+title+'</small>'+val+'</div>').join('')+'</div><p>'+(x.image?'3B ön izlemede dokular web için sıkıştırıldı. Renk ve yüzeyler oyun ışığında farklı görünebilir.':x.status==='refine'?'Bu parçanın yeni sürümü hazırlanıyor.':'Bu tasarım henüz üretilmedi. Son biçim ve malzeme değişebilir.')+'</p></div><div class="dialogbar"><button id="back">← Önceki</button><button id="forth">Sonraki →</button><button class="share">Bağlantıyı kopyala</button></div>';
+ if(x.image)detailView($('#detail .viewer'),x);else $('#detail .viewer').innerHTML='<div class="drawing"><span class="symbol">'+x.round+'. tur</span></div>';
  if(!modal.open)modal.showModal();modal.scrollTop=0;$('#close').focus({preventScroll:true});
  const i=picked.indexOf(x);
  $('#back').onclick=()=>showPiece(picked[(i+picked.length-1)%picked.length],picked);
@@ -99,6 +124,6 @@ function showPiece(x,items){
 }
 $('#close').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}});
-modal.onclose=()=>{history.replaceState(null,'',location.pathname+location.search+lastHash);previousFocus?.focus({preventScroll:true});$('#detail').replaceChildren()};
+modal.onclose=()=>{stopView();history.replaceState(null,'',location.pathname+location.search+lastHash);previousFocus?.focus({preventScroll:true});$('#detail').replaceChildren()};
 function route(){const x=byId(location.hash.slice(1));if(x)showPiece(x,all)}
 addEventListener('hashchange',route);route();

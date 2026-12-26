@@ -1,10 +1,10 @@
 # Daddy Wizard · Koleksiyon
 
-**[Görsel kataloğu aç](https://lkrypton.github.io/DaddyWizard-Koleksiyon/)**　·　[Üretim planı](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#takvim)　·　[Tüm tasarımlar](PLAN.md)
+**[3B kataloğu aç](https://lkrypton.github.io/DaddyWizard-Koleksiyon/)**　·　[Üretim planı](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#takvim)　·　[Tüm tasarımlar](PLAN.md)
 
-100 asa ve 100 süpürgeden oluşan koleksiyonun her turunda 20 ayrı aileden birer tasarım yer alıyor. Katalogda bir parçayı açıp sürükleyerek 24 açıdan inceleyebilir, yakınlaştırabilir ve bağlantısını paylaşabilirsin.
+100 asa ve 100 süpürgeden oluşan koleksiyonun her turunda 20 ayrı aileden birer tasarım yer alıyor. Bir parçaya dokun, 3B modeli sürükleyerek döndür ve iki parmakla veya tekerlekle yakınlaştır. Yalnız açtığın model yüklenir. 3B görünüm desteklenmiyorsa 24 açılı görsellere geçebilirsin. Her modelin paylaşılabilir bir bağlantısı var.
 
-**17 görsel ön izleme**　 · 　180 planlanan tasarım　 · 　20 aile
+**20 etkileşimli 3B model**　 · 　180 planlanan tasarım　 · 　20 aile
 
 ## Atölyeden çıkanlar
 
@@ -17,10 +17,10 @@
 | [![İlk Filiz](images/A001/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A001)<br>**[İlk Filiz](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A001)** · Kök ve Dal · 28 cm | [![Saman Saati](images/S001/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S001)<br>**[Saman Saati](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S001)** · Köy Atölyesi · 163 cm · Revizyon |
 | [![Divit](images/A034/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A034)<br>**[Divit](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A034)** · Yazıhane · 30 cm | [![Paketçi](images/S023/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S023)<br>**[Paketçi](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S023)** · Posta Hattı · 179 cm · Revizyon |
 | [![Çiy](images/A042/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A042)<br>**[Çiy](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A042)** · Camhane · 26 cm | [![Kısa Tur](images/S014/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S014)<br>**[Kısa Tur](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S014)** · Yarış Çayırı · 154 cm · Revizyon |
-| **[Ay Tutulması](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A067)** · Rasathane · 31 cm · Revizyon | [![Çifte Yörünge](images/S077/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S077)<br>**[Çifte Yörünge](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S077)** · Gözlemevi · 174 cm · Revizyon |
-| **[Armut Sap](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A011)** · Torna · 27 cm · Revizyon | [![Kamış](images/S032/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S032)<br>**[Kamış](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S032)** · Sazlık · 176 cm · Revizyon |
-| **[Yelken İğnesi](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A021)** · Fener Kıyısı · 30 cm · Revizyon | [![Dağ Keçisi](images/S042/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S042)<br>**[Dağ Keçisi](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S042)** · Yüksek Geçit · 157 cm · Revizyon |
+| [![Ay Tutulması](images/A067/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A067)<br>**[Ay Tutulması](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A067)** · Rasathane · 31 cm | [![Çifte Yörünge](images/S077/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S077)<br>**[Çifte Yörünge](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S077)** · Gözlemevi · 174 cm · Revizyon |
+| [![Armut Sap](images/A011/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A011)<br>**[Armut Sap](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A011)** · Torna · 27 cm | [![Kamış](images/S032/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S032)<br>**[Kamış](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S032)** · Sazlık · 176 cm · Revizyon |
+| [![Yelken İğnesi](images/A021/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A021)<br>**[Yelken İğnesi](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#A021)** · Fener Kıyısı · 30 cm | [![Dağ Keçisi](images/S042/00.webp)](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S042)<br>**[Dağ Keçisi](https://lkrypton.github.io/DaddyWizard-Koleksiyon/#S042)** · Yüksek Geçit · 157 cm · Revizyon |
 
 Ön izleme, ürünün oyuna veya satışa açıldığı anlamına gelmez. Revizyon etiketli tasarımlarda görsel veya teknik değişiklikler planlanıyor.
 
-Son güncelleme 26 Aralık 2026.
+Web için sıkıştırılmış 20 GLB dosyasının toplamı 30,1 MB. Görüntüleyici Three.js kullanıyor. Kütüphanenin MIT lisansı model.js dosyasının başında yer alır. Son güncelleme 26 Aralık 2026.
